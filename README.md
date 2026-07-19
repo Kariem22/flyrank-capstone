@@ -1,14 +1,24 @@
 # AI Capstone Project
 
-A full-stack capstone project built with AI-assisted development workflows.
+Capstone repository for the AI-assisted development track — design, build, and document a full-stack application with Cursor as the primary development environment.
 
-## About
+## Overview
 
-This repository tracks my capstone work for the AI-assisted development track. The goal is to design, build, and document a real application while using Claude Code / Cursor as a daily development partner.
+This project follows a phased workflow: establish tooling and conventions first, then implement application features with AI-assisted coding, testing, and documentation. Stack details and assistant conventions live in [CLAUDE.md](CLAUDE.md).
+
+## Tech Stack
+
+| Layer | Choice |
+|-------|--------|
+| Runtime | Node.js (LTS) |
+| Language | TypeScript |
+| Package manager | npm |
+| Version control | Git, [Conventional Commits](https://www.conventionalcommits.org/) |
+| IDE / AI | [Cursor](https://cursor.com/) |
 
 ## Prerequisites
 
-Before cloning, install:
+Install the following before cloning:
 
 | Tool | Version | Purpose |
 |------|---------|---------|
@@ -16,41 +26,54 @@ Before cloning, install:
 | [Git](https://git-scm.com/) | 2.x | Version control |
 | [Cursor](https://cursor.com/) | Latest | IDE with AI assistant |
 
-Verify your toolchain:
+Verify your environment:
 
 ```bash
 node --version
+npm --version
 git --version
 ```
 
-## Tech Stack
-
-- **Runtime:** Node.js (LTS)
-- **Language:** TypeScript
-- **Package manager:** npm
-- **Version control:** Git + GitHub
-- **AI tooling:** Cursor IDE with agent-assisted coding
-
 ## Getting Started
 
-This repo is in **Phase: Setup**. Application code and `package.json` will be added in later phases.
+The repository is currently in the **Setup** phase. Application code and `package.json` will be added in later phases.
 
 ```bash
-git clone <repo-url>
+git clone https://github.com/<username>/<repo-name>.git
 cd <repo-name>
-# npm install — available once package.json is added
 ```
+
+Once `package.json` is present:
+
+```bash
+npm install
+npm run dev   # when configured
+npm test      # when configured
+```
+
+## Development Phases
+
+| Phase | Focus | Status |
+|-------|-------|--------|
+| Setup | Toolchain, repo scaffolding, AI workflow | Complete |
+| Build | Application code, tests, deployment | Planned |
 
 ## Project Structure
 
 ```
 .
-├── CLAUDE.md      # AI assistant context and coding conventions
-├── README.md      # Project overview
+├── CLAUDE.md      # AI assistant context, stack, and coding conventions
+├── README.md      # Project overview and setup
 ├── LICENSE        # MIT license
 └── .gitignore     # Node.js ignore rules
 ```
 
+## Conventions
+
+- **Commits:** [Conventional Commits](https://www.conventionalcommits.org/) — see examples in [CLAUDE.md](CLAUDE.md)
+- **AI workflow:** Read `CLAUDE.md` and this README before large changes; keep diffs focused
+- **Secrets:** Never commit `.env` files, API keys, or tokens
+
 ## License
 
-MIT — see [LICENSE](LICENSE).
+This project is licensed under the MIT License — see [LICENSE](LICENSE).

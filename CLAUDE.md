@@ -1,22 +1,36 @@
 # CLAUDE.md — Project Context for AI Assistants
 
-This file gives Claude Code / Cursor persistent context about this capstone repo.
+Persistent context for Claude Code and Cursor when working in this capstone repository. Treat this file as the source of truth for stack choices and conventions.
 
 ## Project
 
-AI-assisted capstone application. Stack and scope will evolve as phases progress; treat this file as the source of truth for conventions.
+AI-assisted capstone application for the AI-assisted development track. Scope and structure evolve by phase; read `README.md` for onboarding and this file before making substantive changes.
 
-## Stack
+| Phase | Status |
+|-------|--------|
+| Setup | Complete |
+| Build | Planned |
 
-| Layer        | Choice              |
-|-------------|---------------------|
-| Runtime     | Node.js (LTS)       |
-| Language    | TypeScript          |
-| Package mgr | npm                 |
-| VCS         | Git, Conventional Commits |
-| IDE / AI    | Cursor              |
+## Tech Stack
 
-## Conventions
+| Layer | Choice |
+|-------|--------|
+| Runtime | Node.js (LTS) |
+| Language | TypeScript |
+| Package manager | npm |
+| Version control | Git, [Conventional Commits](https://www.conventionalcommits.org/) |
+| IDE / AI | Cursor |
+
+Application frameworks, databases, and deployment targets will be added during the Build phase and documented here when chosen.
+
+## Coding Conventions
+
+### TypeScript
+
+- Prefer TypeScript over JavaScript for application code
+- Use `async/await` instead of raw Promise chains
+- Keep functions small and single-purpose
+- Match existing naming, types, and patterns in a file before introducing new ones
 
 ### Commits
 
@@ -24,24 +38,23 @@ Use [Conventional Commits](https://www.conventionalcommits.org/):
 
 ```
 <type>(<optional scope>): <description>
-
-feat:     new feature
-fix:      bug fix
-docs:     documentation only
-chore:    tooling, deps, config
-refactor: code change, no feature/fix
-test:     tests only
 ```
+
+| Type | Use for |
+|------|---------|
+| `feat` | New feature |
+| `fix` | Bug fix |
+| `docs` | Documentation only |
+| `chore` | Tooling, dependencies, config |
+| `refactor` | Code change without feature or fix |
+| `test` | Tests only |
 
 Examples: `feat(auth): add login endpoint`, `docs: update README setup steps`
 
-### Code style
+### Security
 
-- Prefer TypeScript over JavaScript for application code
-- Use `async/await` over raw Promise chains
-- Keep functions small and single-purpose
-- Match existing naming in the file before introducing new patterns
-- Do not commit secrets (`.env`, API keys, tokens)
+- Do not commit secrets (`.env`, API keys, tokens, credentials)
+- Use `.env.example` for required environment variable names when applicable
 
 ### AI workflow
 
@@ -59,7 +72,7 @@ npm test             # run tests (when configured)
 git log --oneline    # review commit history
 ```
 
-## Out of scope (unless asked)
+## Out of Scope (Unless Asked)
 
 - Force-pushing to `main`
 - Adding dependencies without stating why
